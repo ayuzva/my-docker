@@ -1,0 +1,8 @@
+# Not locking versions for now
+numpy
+pandas
+matplotlib
+scikit-learn
+torch
+torchvision
+torchaudio
