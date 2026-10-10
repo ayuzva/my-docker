@@ -6,3 +6,7 @@ scikit-learn
 torch
 torchvision
 torchaudio
+opencv-python-headless
+
+# YOLO model
+ultralytics

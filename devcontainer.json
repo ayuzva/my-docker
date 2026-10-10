@@ -1,0 +1,30 @@
+{
+	"name": "Andy's Dev Container",
+	"image": "andy-cv:latest",
+	"workspaceFolder": "/root/w/",
+	"runArgs": [
+		"--gpus=all",
+		"--net=host",
+		"--env=DISPLAY=${localEnv:DISPLAY}",
+		"--env=QT_X11_NO_MITSHM=1",
+		"--env=NVIDIA_DRIVER_CAPABILITIES=all",
+		"--volume=/tmp/.X11-unix:/tmp/.X11-unix:rw",
+		"-v",
+		"/etc/passwd:/etc/passwd:ro",
+		"-v",
+		"/etc/group:/etc/group:ro",
+		"-v",
+		"/home/andy/w/:/root/w/",
+		"-w",
+		"/root/w/"
+	],
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"ms-vscode.cpptools",
+				"ms-vscode.cmake-tools",
+				"ms-vscode.cpptools-extension-pack"
+			]
+		}
+  	}
+}

@@ -9,4 +9,6 @@ docker run --gpus all -it --rm \
     --volume="/tmp/.X11-unix:/tmp/.X11-unix:rw" \
     -v /etc/passwd:/etc/passwd:ro \
     -v /etc/group:/etc/group:ro \
-    -v /home/andy/w/:/root/w/ andy-cv:latest
+    -v /home/andy/w/:/root/w/ \
+    -w /root/w/ \
+    andy-cv:latest
