@@ -8,7 +8,7 @@ SCRIPT_DIR=$(dirname "$0")
 cd $SCRIPT_DIR
 
 # This script builds the docker image defined in Dockerfile.
-docker build -t andy-cv:latest .
+DOCKER_BUILDKIT=1 docker build -t andy-cv:latest .
 
 # Go back to the calling directory
 cd $CALLING_DIR
