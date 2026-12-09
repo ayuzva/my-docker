@@ -40,6 +40,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libxinerama-dev \
     libxkbcommon-dev \
     libxkbcommon-x11-dev \
+    # Needed for Emscripten
+    ninja-build \
     && rm -rf /var/lib/apt/lists/*
 
 # Install Python dependencies
@@ -47,3 +49,12 @@ RUN pip install --no-cache-dir --upgrade pip uv
 COPY requirements.txt /tmp/requirements.txt
 RUN uv pip install --system --no-cache-dir -r /tmp/requirements.txt
 RUN rm -f /tmp/requirements.txt
+
+# 2. Clone and install Emscripten SDK
+WORKDIR /opt
+RUN git clone https://github.com/emscripten-core/emsdk.git && \
+    cd emsdk && \
+    ./emsdk install latest && \
+    ./emsdk activate latest
+ENV EMSDK=/opt/emsdk
+ENV PATH="/opt/emsdk:/opt/emsdk/upstream/emscripten:${PATH}"
